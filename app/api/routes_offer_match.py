@@ -39,13 +39,7 @@ async def get_all_job_offers():
     jobs = []
     async for job in cursor:
         job_doc = make_json_safe(job)
-        jobs.append({
-            "job_id": job_doc.get("_id"),
-            "job_title": job_doc.get("job_title"),
-            "department": job_doc.get("department"),
-            "location": job_doc.get("location"),
-            "created_at": job_doc.get("created_at"),
-        })
+        jobs.append(make_json_safe(job))
     return {"total": len(jobs), "job_offers": jobs}
 
 
